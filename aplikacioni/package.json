@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:java10": "node --env-file=.env.local --conditions=react-server --no-warnings scripts/test-pranimi.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.0",

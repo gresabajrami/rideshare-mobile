@@ -25,3 +25,30 @@ main { max-width: 720px; margin: auto; padding: 24px; }
 .preferimi-shenim { font-size: 0.8rem; color: #a9b6cc; margin-top: 0; }
 .link-buton { background: none; border: 0; padding: 8px 0; color: #89ddff;
   text-decoration: underline; cursor: pointer; font: inherit; }
+
+/* Java 10 · kërkesat dhe leximi automatik */
+.live-telefon { max-width: 380px; margin: 16px auto; padding: 20px;
+  border: 3px solid #4a5a74; border-radius: 32px; background: #0d1626; }
+.live-titulli { margin: 0; font-size: 1.6rem; }
+.live-roli { margin: 2px 0 8px; color: #6fe3cf; }
+.live-etikete { margin: 0; font-size: 0.78rem; letter-spacing: 0.08em; color: #c6d0e0; }
+.live-karta, .live-kerkesa { margin-top: 10px; padding: 14px 16px;
+  border: 1px solid #4a5a74; border-radius: 12px; background: #1b2840; }
+.live-karta p { margin: 4px 0; }
+.live-rruga { font-size: 0.85rem; text-transform: uppercase; }
+.live-nisja { font-size: 1.4rem; font-weight: 700; }
+.live-rreshti { display: flex; justify-content: space-between; margin-top: 6px; }
+.live-rreshti div { display: grid; }
+.live-rreshti strong { font-size: 1.6rem; }
+.live-djathtas { text-align: left; }
+.live-kerkesa { background: #1f2b3e; }
+.live-statusi { margin: 4px 0 0; font-size: 1.4rem; font-weight: 700; }
+.live-statusi[data-statusi="ne_pritje"] { color: #ffd98a; }
+.live-statusi[data-statusi="pranuar"] { color: #6fe3cf; }
+.live-buton { width: 100%; min-height: 44px; margin-top: 12px; border: 0; border-radius: 10px;
+  background: #6fe3cf; color: #0b1220; font: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+.live-buton:disabled { background: #39465b; color: #dbe3ef; cursor: default; }
+.live-buton[aria-busy="true"] { cursor: progress; }
+.live-ok { margin: 12px 0 0; color: #6fe3cf; }
+.live-paralajmerim { margin: 12px 0 0; color: #ff9a8a; }
+.live-shenim { margin: 2px 0 0; font-size: 0.8rem; color: #c6d0e0; }
