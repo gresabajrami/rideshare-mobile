@@ -93,6 +93,8 @@ export type RezultatPranimi = "pranuar" | "ishte-pranuar" | "pa-vende" | "ndalua
 // 1) bllokon rreshtin e udhëtimit, që dy pranime njëkohësisht të radhiten;
 // 2) kalon "ne_pritje" → "pranuar" VETËM nëse ka vende, dhe ul vendet VETËM nëse ky kalim ndodhi.
 // Nëse kërkesa është tashmë "pranuar", asgjë nuk ndryshon: vendet nuk ulen sërish.
+// Java 11: në të njëjtin transaksion krijohet njoftimi për udhëtarin, VETËM kur kalimi ndodhi.
+// Çelësi unik (kerkesa_id, lloji) e mbron edhe nëse dikush e provon dy herë.
 export async function pranoKerkesen(shoferId: string, kerkesaId: string): Promise<RezultatPranimi> {
   if (!/^\d{1,18}$/.test(kerkesaId)) return "nuk-ekziston";
   const sql = getSql();
@@ -107,11 +109,20 @@ export async function pranoKerkesen(shoferId: string, kerkesaId: string): Promis
             AND u.id = kerkesat.udhetimi_id
             AND u.shofer_id = ${shoferId}
             AND u.vende > 0
-          RETURNING kerkesat.udhetimi_id
+          RETURNING kerkesat.id, kerkesat.udhetimi_id, kerkesat.udhetar_id
+        ),
+        v AS (
+          UPDATE udhetimet SET vende = vende - 1
+          WHERE id IN (SELECT udhetimi_id FROM k)
+          RETURNING vende
+        ),
+        n AS (
+          INSERT INTO njoftimet (marresi_id, kerkesa_id, lloji)
+          SELECT udhetar_id, id, 'pranuar' FROM k
+          ON CONFLICT (kerkesa_id, lloji) DO NOTHING
+          RETURNING id
         )
-        UPDATE udhetimet SET vende = vende - 1
-        WHERE id IN (SELECT udhetimi_id FROM k)
-        RETURNING vende`,
+        SELECT vende FROM v`,
   ]);
   if (ndryshuar.length === 1) return "pranuar";
 

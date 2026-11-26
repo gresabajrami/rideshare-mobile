@@ -52,3 +52,17 @@ main { max-width: 720px; margin: auto; padding: 24px; }
 .live-ok { margin: 12px 0 0; color: #6fe3cf; }
 .live-paralajmerim { margin: 12px 0 0; color: #ff9a8a; }
 .live-shenim { margin: 2px 0 0; font-size: 0.8rem; color: #c6d0e0; }
+
+/* Java 11 · njoftimet brenda aplikacionit */
+.njoftim-koka { display: flex; justify-content: space-between; align-items: center; }
+.njoftim-zile { font-size: 1.2rem; font-weight: 700; color: #ffd98a; }
+.njoftim-bosh { margin: 12px 0 0; font-size: 1.1rem; }
+.njoftim-lista { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.njoftim { padding: 12px 14px; border: 1px solid #4a5a74; border-radius: 12px; background: #1b2840; }
+.njoftim[data-lexuar="jo"] { border-color: #8fa8ff; background: #232f55; }
+.njoftim p { margin: 2px 0; }
+.njoftim-teksti { font-size: 1.15rem; font-weight: 700; }
+.njoftim-hap { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.njoftim-toast { display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #6fe3cf; color: #0b1220; font-weight: 700; }
+.njoftim-toast .link-buton { color: #0b1220; padding: 0; }
