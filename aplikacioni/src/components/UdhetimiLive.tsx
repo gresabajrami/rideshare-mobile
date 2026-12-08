@@ -184,7 +184,7 @@ export default function UdhetimiLive({ udhetimiId }: { udhetimiId: string }) {
             const pranuar = k.statusi === "pranuar";
             return (
               <div key={k.id}>
-                <KutiaKerkeses titulli={`KËRKESA · ${k.udhetari.toUpperCase()}`} statusi={k.statusi} />
+                <KutiaKerkeses titulli={`KËRKESA K-${k.id} · ${k.udhetari.toUpperCase()}`} statusi={k.statusi} />
                 <button
                   type="button"
                   className="live-buton"
@@ -205,7 +205,10 @@ export default function UdhetimiLive({ udhetimiId }: { udhetimiId: string }) {
         )
       ) : (
         <>
-          <KutiaKerkeses titulli="KËRKESA IME" statusi={gjendja.kerkesaIme?.statusi ?? "asnje"} />
+          <KutiaKerkeses
+            titulli={gjendja.kerkesaIme ? `KËRKESA IME · K-${gjendja.kerkesaIme.id}` : "KËRKESA IME"}
+            statusi={gjendja.kerkesaIme?.statusi ?? "asnje"}
+          />
           <button
             type="button"
             className="live-buton"

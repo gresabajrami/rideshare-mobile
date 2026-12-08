@@ -85,7 +85,7 @@ try {
   });
 
   await prove("ID e pavlefshme ose që s'ekziston", async () => {
-    assert.equal(await K.pranoKerkesen(SHOFER, "abc"), "nuk-ekziston");
+    assert.equal(await K.pranoKerkesen(SHOFER, "abc"), "id-pavlefshme"); // Java 12: 400, jo 404
     assert.equal(await K.pranoKerkesen(SHOFER, "999999999"), "nuk-ekziston");
     assert.equal(await K.lexoGjendjen(A, "99"), null);
   });

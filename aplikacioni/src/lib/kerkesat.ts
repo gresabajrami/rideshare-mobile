@@ -87,7 +87,14 @@ export async function dergoKerkesen(udhetarId: string, udhetimiId: string): Prom
   return shtuar.length ? "dergua" : "ekzistonte";
 }
 
-export type RezultatPranimi = "pranuar" | "ishte-pranuar" | "pa-vende" | "ndaluar" | "nuk-ekziston";
+export type RezultatPranimi =
+  | "pranuar" | "ishte-pranuar" | "pa-vende" | "ndaluar" | "nuk-ekziston" | "id-pavlefshme";
+
+// Java 12: ID e kërkesës është BIGSERIAL, pra vetëm shifra (pa shenjë, pa hapësira, pa "K-").
+// Kontrolli bëhet para çdo leximi ose shkrimi në databazë.
+export function idKerkeseValide(id: unknown): id is string {
+  return typeof id === "string" && /^[1-9]\d{0,17}$/.test(id);
+}
 
 // Vetëm pronari i udhëtimit pranon. Statusi dhe vendet ndryshojnë në të njëjtin transaksion:
 // 1) bllokon rreshtin e udhëtimit, që dy pranime njëkohësisht të radhiten;
@@ -95,8 +102,10 @@ export type RezultatPranimi = "pranuar" | "ishte-pranuar" | "pa-vende" | "ndalua
 // Nëse kërkesa është tashmë "pranuar", asgjë nuk ndryshon: vendet nuk ulen sërish.
 // Java 11: në të njëjtin transaksion krijohet njoftimi për udhëtarin, VETËM kur kalimi ndodhi.
 // Çelësi unik (kerkesa_id, lloji) e mbron edhe nëse dikush e provon dy herë.
+// Java 12: hyrja e pavlefshme refuzohet këtu, para transaksionit; skema ka edhe CHECK (vende >= 0)
+// si mbrojtje e fundit (schema-java12.sql), por rregulli i saktë është kushti `u.vende > 0` më poshtë.
 export async function pranoKerkesen(shoferId: string, kerkesaId: string): Promise<RezultatPranimi> {
-  if (!/^\d{1,18}$/.test(kerkesaId)) return "nuk-ekziston";
+  if (!idKerkeseValide(kerkesaId)) return "id-pavlefshme";
   const sql = getSql();
   const [, ndryshuar] = await sql.transaction([
     sql`SELECT u.id FROM udhetimet u JOIN kerkesat k ON k.udhetimi_id = u.id
