@@ -14,7 +14,7 @@ Përdor të njëjtën metrikë me të njëjtën njësi dhe kushtet e mësipërme
 | Versioni | Commit | Metrika / njësia | Matja 1 | Matja 2 | Matja 3 | Mediana |
 | --- | --- | --- | --- | --- | --- | --- |
 | Para | 50c29db | LCP / s | 2,4 | 2,2 | 2,2 | 2,2 s |
-| Pas | (commit i Javës 13) | LCP / s | 2,2 | 2,2 | 2,3 | 2,2 s |
+| Pas | ac4f366 | LCP / s | 2,2 | 2,2 | 2,3 | 2,2 s |
 
 ## Ndryshimi
 
