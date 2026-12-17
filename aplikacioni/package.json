@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test:java10": "node --env-file=.env.local --conditions=react-server --no-warnings scripts/test-pranimi.mjs",
     "test:java11": "node --env-file=.env.local --conditions=react-server --no-warnings scripts/test-njoftimet.mjs",
-    "test:java12": "node --env-file=.env.local --conditions=react-server --no-warnings scripts/test-java12.mjs"
+    "test:java12": "node --env-file=.env.local --conditions=react-server --no-warnings scripts/test-java12.mjs",
+    "test": "node --env-file-if-exists=.env.local --conditions=react-server --no-warnings --test tests/"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.0",

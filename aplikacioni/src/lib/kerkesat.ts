@@ -90,6 +90,17 @@ export async function dergoKerkesen(udhetarId: string, udhetimiId: string): Prom
 export type RezultatPranimi =
   | "pranuar" | "ishte-pranuar" | "pa-vende" | "ndaluar" | "nuk-ekziston" | "id-pavlefshme";
 
+// Java 14: statusi HTTP që kthen POST /api/kerkesat/[id]/prano për çdo rezultat.
+// Është këtu (jo te route.ts) që testet ta provojnë pa sesion dhe pa server.
+export const statusiPranimit: Record<RezultatPranimi, number> = {
+  pranuar: 200,
+  "ishte-pranuar": 200,
+  "id-pavlefshme": 400,
+  ndaluar: 403,
+  "nuk-ekziston": 404,
+  "pa-vende": 409,
+};
+
 // Java 12: ID e kërkesës është BIGSERIAL, pra vetëm shifra (pa shenjë, pa hapësira, pa "K-").
 // Kontrolli bëhet para çdo leximi ose shkrimi në databazë.
 export function idKerkeseValide(id: unknown): id is string {

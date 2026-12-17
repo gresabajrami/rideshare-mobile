@@ -1,16 +1,17 @@
 import { profiliIm } from "@/lib/lejet";
-import { idKerkeseValide, lexoGjendjen, pranoKerkesen, udhetimiIKerkeses } from "@/lib/kerkesat";
+import { idKerkeseValide, lexoGjendjen, pranoKerkesen, statusiPranimit, udhetimiIKerkeses } from "@/lib/kerkesat";
 
 export const dynamic = "force-dynamic";
 const paCache = { "Cache-Control": "private, no-store" };
 
 type Ctx = { params: Promise<{ id: string }> };
 
+// Statuset (400/403/404/409) vijnë nga statusiPranimit, që provohet te tests/pranim.test.mjs.
 const gabimet = {
-  "id-pavlefshme": [400, "ID e kërkesës nuk është e vlefshme. Përdor numrin e kërkesës, p.sh. 42."],
-  "nuk-ekziston": [404, "Kërkesa nuk ekziston."],
-  ndaluar: [403, "Pranimi kërkon shoferin pronar."],
-  "pa-vende": [409, "Nuk ka vende të lira. Kërkesa mbetet në pritje."],
+  "id-pavlefshme": "ID e kërkesës nuk është e vlefshme. Përdor numrin e kërkesës, p.sh. 42.",
+  "nuk-ekziston": "Kërkesa nuk ekziston.",
+  ndaluar: "Pranimi kërkon shoferin pronar.",
+  "pa-vende": "Nuk ka vende të lira. Kërkesa mbetet në pritje.",
 } as const;
 
 // Java 12 · rendi i kontrolleve: sesioni → ID → kërkesa → pronari → ndryshimi.
@@ -22,13 +23,17 @@ export async function POST(_req: Request, { params }: Ctx) {
     const p = await profiliIm();
     if (!p) return Response.json({ error: "Hyr në llogari.", rezultati: "pa-sesion" }, { status: 401, headers: paCache });
     if (!idKerkeseValide(id)) {
-      const [status, error] = gabimet["id-pavlefshme"];
-      return Response.json({ error, rezultati: "id-pavlefshme" }, { status, headers: paCache });
+      return Response.json(
+        { error: gabimet["id-pavlefshme"], rezultati: "id-pavlefshme" },
+        { status: statusiPranimit["id-pavlefshme"], headers: paCache },
+      );
     }
     const rezultati = await pranoKerkesen(p.id, id);
     if (rezultati !== "pranuar" && rezultati !== "ishte-pranuar") {
-      const [status, error] = gabimet[rezultati];
-      return Response.json({ error, rezultati }, { status, headers: paCache });
+      return Response.json(
+        { error: gabimet[rezultati], rezultati },
+        { status: statusiPranimit[rezultati], headers: paCache },
+      );
     }
     const udhetimiId = await udhetimiIKerkeses(id);
     const gjendja = udhetimiId ? await lexoGjendjen(p.id, udhetimiId) : null;
